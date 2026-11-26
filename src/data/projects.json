@@ -1,0 +1,140 @@
+{
+  "projects": [
+    {
+      "slug": "corporate-assurance-identity",
+      "featured": true,
+      "title": "Aurum Financial Assurance",
+      "client": "Aurum Financial Assurance",
+      "sector": "Financial Services & Advisory",
+      "category": "Brand Identity",
+      "problemSummary_en": "Replaced a fragmented legacy mark with a disciplined corporate identity built to win institutional trust.",
+      "problemSummary_fr": "Remplacement d'une image héritée fragmentée par une identité institutionnelle conçue pour inspirer confiance.",
+      "challenge_en": "Following a multi-firm consolidation, Aurum Financial Assurance needed to present a unified, authoritative front to corporate CFOs and institutional partners. Their previous visual materials varied widely across advisory decks, stationery, and digital touchpoints, creating friction during high-value enterprise pitches.",
+      "challenge_fr": "À la suite d'une consolidation de plusieurs cabinets, Aurum Financial Assurance devait présenter une image unifiée et crédible auprès des directions financières et partenaires institutionnels. Leurs supports précédents manquaient de cohérence entre les présentations commerciales, la papeterie et les canaux numériques, freinant les appels d'offres majeurs.",
+      "solution_en": "15Designs architected a complete geometric monogram and modular brand system rooted in Swiss typographic rigor. We defined a restrained monochrome palette accented by crisp gold-yellow architectural edges, paired with an exhaustive bilingual brand manual, executive stationery suite, and reusable proposal templates that cut pitch preparation time in half.",
+      "solution_fr": "15Designs a conçu un monogramme géométrique sur mesure et un système de marque modulaire fondé sur une rigueur typographique suisse. Nous avons établi une palette monochrome sobre relevée par des accents jaune architectural, accompagnée d'une charte graphique bilingue complète, d'une papeterie de direction et de modèles de propositions réduisant de moitié le temps de préparation commerciale.",
+      "deliverables_en": [
+        "Brand Strategy & Positioning Architecture",
+        "Custom Geometric Monogram & Logo System",
+        "Comprehensive Bilingual Brand Guidelines",
+        "Executive Stationery & Embossed Print Suite",
+        "Enterprise Pitch Deck Master Templates"
+      ],
+      "deliverables_fr": [
+        "Stratégie de Marque & Architecture de Positionnement",
+        "Monogramme Géométrique & Système de Logo sur Mesure",
+        "Charte Graphique Bilingue Complète",
+        "Papeterie de Direction & Supports Imprimés",
+        "Modèles Maîtres de Présentation Institutionnelle"
+      ],
+      "coverImage": "/src/assets/images/case_assurance_cover_1795699447622.jpg",
+      "galleryImages": [
+        "/src/assets/images/case_gallery_guidelines_1795699450764.jpg",
+        "/src/assets/images/case_assurance_cover_1795699447622.jpg"
+      ],
+      "videoUrl": ""
+    },
+    {
+      "slug": "healthcare-retail-brand-launch",
+      "featured": false,
+      "title": "Verda Wellness Retail Launch",
+      "client": "Verda Wellness Co.",
+      "sector": "Healthcare & Consumer Wellness",
+      "category": "Campaigns & Social",
+      "problemSummary_en": "Built a clinical-grade packaging and bilingual launch campaign that drove shelf clarity and repeat orders.",
+      "problemSummary_fr": "Création d'un système packaging clinique et d'une campagne de lancement bilingue clarifiant l'offre en rayon.",
+      "challenge_en": "Entering a crowded pharmacy and wellness retail market, Verda Wellness needed its 12-SKU supplement and botanical range to stand apart from overly decorative competitors while communicating immediate dosage clarity and clinical reliability across both English- and French-speaking retail buyers.",
+      "challenge_fr": "Face à un marché de la parapharmacie et du bien-être saturé, Verda Wellness devait démarquer sa gamme de 12 références des concurrents trop ornementaux tout en garantissant une lisibilité immédiate des dosages et une crédibilité clinique auprès des acheteurs anglophones et francophones.",
+      "solution_en": "We engineered an unmistakable high-contrast packaging hierarchy—matte charcoal for targeted formulations and warm off-white for daily essentials—backed by a structured 90-day bilingual launch campaign. Our campaign toolkit included retail shelf talkers, commercial product photography direction, social launch carousels, and distributor pitch decks.",
+      "solution_fr": "Nous avons structuré une hiérarchie packaging à fort contraste — noir mat pour les formules ciblées et blanc cassé pour les essentiels quotidiens — soutenue par une campagne de lancement bilingue sur 90 jours incluant PLV, direction artistique produit, carrousels sociaux et dossiers distributeurs.",
+      "deliverables_en": [
+        "12-SKU Retail Packaging Hierarchy",
+        "Bilingual EN/FR Launch Campaign Assets",
+        "Commercial Flyers & Point-of-Sale Displays",
+        "90-Day Social Media Visual Calendar",
+        "Distributor & Pharmacy Pitch Deck"
+      ],
+      "deliverables_fr": [
+        "Architecture Packaging pour 12 Références",
+        "Supports de Campagne de Lancement Bilingue EN/FR",
+        "Dépliants Commerciaux & PLV en Magasin",
+        "Calendrier Visuel Social Media sur 90 Jours",
+        "Dossier Commercial Distributeurs & Pharmacies"
+      ],
+      "coverImage": "/src/assets/images/case_healthcare_cover_1795699450576.jpg",
+      "galleryImages": [
+        "/src/assets/images/case_healthcare_cover_1795699450576.jpg",
+        "/src/assets/images/case_gallery_guidelines_1795699450764.jpg"
+      ],
+      "videoUrl": ""
+    },
+    {
+      "slug": "logistics-digital-rebrand",
+      "featured": true,
+      "title": "Nexus Freight & Fleet Rebrand",
+      "client": "Nexus Global Logistics",
+      "sector": "Freight & Supply Chain",
+      "category": "Brand Identity",
+      "problemSummary_en": "Unified fleet visibility and digital brand presence to position a growing freight operator for enterprise contracts.",
+      "problemSummary_fr": "Unification de la visibilité flotte et de l'identité digitale pour positionner l'opérateur sur les contrats grands comptes.",
+      "challenge_en": "Nexus Global Logistics had scaled its cross-border commercial fleet rapidly, yet its outdated identity made the business appear regional and fragmented. Enterprise procurement teams repeatedly questioned operational maturity before even reviewing their transit reliability data.",
+      "challenge_fr": "Nexus Global Logistics avait rapidement développé sa flotte commerciale transfrontalière, mais une identité vieillissante donnait une image fragmentée. Les directions achats doutaient de la maturité opérationnelle avant même d'examiner les performances de livraison.",
+      "solution_en": "15Designs crafted a sharp, forward-angled geometric emblem engineered for instant legibility on moving cargo vehicles at highway speeds as well as compact mobile tracking interfaces. We paired deep industrial charcoal with high-visibility electric yellow diagonal bands across fleet liveries, depot signage, and digital corporate collateral.",
+      "solution_fr": "15Designs a dessiné un emblème géométrique angulaire conçu pour une lisibilité instantanée sur les véhicules en mouvement comme sur les interfaces mobiles de suivi. Nous avons associé un gris anthracite industriel à des bandes diagonales jaune haute visibilité sur la flotte, la signalétique d'entrepôt et les supports numériques.",
+      "deliverables_en": [
+        "Geometric Brand Mark & Typography System",
+        "Commercial Fleet Livery & Vehicle Graphics",
+        "Warehouse & Depot Wayfinding Guidelines",
+        "B2B Corporate Profile & Capabilities Deck",
+        "Digital Brand Kit & Social Templates"
+      ],
+      "deliverables_fr": [
+        "Emblème Géométrique & Système Typographique",
+        "Habillage de Flotte & Signalétique Véhicules",
+        "Signalétique d'Entrepôt & Quais Logistiques",
+        "Plaquette Institutionnelle & Dossier Capacités B2B",
+        "Kit de Marque Digital & Modèles Sociaux"
+      ],
+      "coverImage": "/src/assets/images/case_logistics_cover_1795699454493.jpg",
+      "galleryImages": [
+        "/src/assets/images/case_logistics_cover_1795699454493.jpg",
+        "/src/assets/images/case_gallery_guidelines_1795699450764.jpg"
+      ],
+      "videoUrl": ""
+    },
+    {
+      "slug": "retail-ai-video-campaign",
+      "featured": true,
+      "title": "Maison Atelier Commercial Spot",
+      "client": "Maison Atelier Retail",
+      "sector": "Contemporary Retail & Lifestyle",
+      "category": "AI Video Ads",
+      "problemSummary_en": "Produced a cinema-grade 30-second bilingual AI commercial campaign in 10 days at a fraction of studio shoot costs.",
+      "problemSummary_fr": "Production d'un spot commercial IA bilingue de 30 secondes de qualité cinéma en 10 jours à coût maîtrisé.",
+      "challenge_en": "Maison Atelier needed a high-impact seasonal video campaign for paid social and flagship digital displays without the six-week lead time and logistics overhead of an on-location commercial film crew. Previous static ads had reached audience fatigue and declining click-through rates.",
+      "challenge_fr": "Maison Atelier avait besoin d'une campagne vidéo saisonnière à fort impact pour les réseaux payants et les écrans en boutique, sans les six semaines de délai ni les coûts logistiques d'un tournage classique. Les publicités statiques s'essoufflaient avec des taux de clic en baisse.",
+      "solution_en": "15Designs directed and produced a 30-second AI-powered commercial film series featuring authentic human presence, natural architectural daylight, and realistic retail textures. Delivered in 16:9 widescreen and 9:16 vertical cuts with dual English and French voiceover and kinetic supers, the campaign launched across paid social within ten days.",
+      "solution_fr": "15Designs a réalisé et produit une série de spots commerciaux IA de 30 secondes mettant en scène une présence humaine authentique, une lumière architecturale naturelle et des textures réalistes. Livrée en 16:9 et 9:16 avec voix off et titrages en anglais et français, la campagne a été déployée en dix jours.",
+      "deliverables_en": [
+        "30-Second Master Commercial Film (EN & FR)",
+        "15-Second Paid Social Hook Variations (9:16 & 1:1)",
+        "Creative Scriptwriting & Storyboard Direction",
+        "Sound Design & Bilingual Voiceover Mastering",
+        "High-Resolution Campaign Key Frames"
+      ],
+      "deliverables_fr": [
+        "Spot Commercial Principal 30 Secondes (EN & FR)",
+        "Déclinaisons Social Ads 15 Secondes (9:16 & 1:1)",
+        "Conception-Rédaction & Direction de Storyboard",
+        "Design Sonore & Mixage Voix Off Bilingue",
+        "Visuels Clés Haute Résolution de Campagne"
+      ],
+      "coverImage": "/src/assets/images/case_retail_video_cover_1795699452055.jpg",
+      "galleryImages": [
+        "/src/assets/images/case_retail_video_cover_1795699452055.jpg",
+        "/src/assets/images/case_healthcare_cover_1795699450576.jpg"
+      ],
+      "videoUrl": ""
+    }
+  ]
+}

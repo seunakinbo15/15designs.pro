@@ -1,0 +1,6 @@
+{
+  "name": "15Designs",
+  "description": "Bilingual strategic brand identity, commercial design, and AI-powered video campaigns by 15Designs Limited.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

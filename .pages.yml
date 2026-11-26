@@ -1,0 +1,93 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: projects
+    label: Portfolio Case Studies
+    type: file
+    path: src/data/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Case Studies
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: URL Slug (e.g. corporate-assurance-identity)
+            type: string
+            required: true
+          - name: featured
+            label: Featured on Home Page
+            type: boolean
+            default: false
+          - name: title
+            label: Project Title
+            type: string
+            required: true
+          - name: client
+            label: Client Name
+            type: string
+            required: true
+          - name: sector
+            label: Industry / Sector
+            type: string
+            required: true
+          - name: category
+            label: Service Category
+            type: select
+            required: true
+            options:
+              values:
+                - Brand Identity
+                - Campaigns & Social
+                - AI Video Ads
+          - name: problemSummary_en
+            label: Business Problem Solved (English - 1 line)
+            type: string
+            required: true
+          - name: problemSummary_fr
+            label: Problème Commercial Résolu (Français - 1 ligne)
+            type: string
+            required: true
+          - name: challenge_en
+            label: The Business Challenge (English)
+            type: text
+            required: true
+          - name: challenge_fr
+            label: Le Défi Commercial (Français)
+            type: text
+            required: true
+          - name: solution_en
+            label: 15Designs Strategic Solution (English)
+            type: text
+            required: true
+          - name: solution_fr
+            label: Solution Stratégique 15Designs (Français)
+            type: text
+            required: true
+          - name: deliverables_en
+            label: Deliverables (English)
+            type: string
+            list: true
+          - name: deliverables_fr
+            label: Livrables (Français)
+            type: string
+            list: true
+          - name: coverImage
+            label: Cover Image (16:9 Recommended)
+            type: image
+            required: true
+          - name: galleryImages
+            label: Additional Gallery Visuals
+            type: image
+            list: true
+          - name: videoUrl
+            label: Video Clip URL (Optional MP4 / WebM)
+            type: file
+            options:
+              extensions:
+                - mp4
+                - webm
+                - mov
