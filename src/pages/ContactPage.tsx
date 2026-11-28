@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -17,6 +17,8 @@ import {
 export function ContactPage() {
   const { lang, t } = useApp();
 
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const briefInputRef = useRef<HTMLTextAreaElement | null>(null);
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -104,6 +106,11 @@ export function ContactPage() {
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setLaunchedUrl(null);
+      if (nextErrors.name) {
+        nameInputRef.current?.focus();
+      } else if (nextErrors.brief) {
+        briefInputRef.current?.focus();
+      }
       return;
     }
 
@@ -275,9 +282,13 @@ export function ContactPage() {
                     {t.contact.nameLabel} *
                   </label>
                   <input
+                    ref={nameInputRef}
                     id="intake-name"
                     type="text"
+                    autoComplete="name"
                     required
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'intake-name-error' : undefined}
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -286,12 +297,13 @@ export function ContactPage() {
                       }
                     }}
                     placeholder={t.contact.namePlaceholder}
-                    className="mt-2 block min-h-[48px] w-full rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-4 py-3 text-sm text-[#0E0E11] dark:text-white placeholder:text-[#52525B]/60 dark:placeholder:text-[#A1A1AA]/50 focus:border-[#0E0E11] dark:focus:border-[#FFF000] focus:outline-none"
+                    className="mt-2 block min-h-[48px] w-full rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-4 py-3 text-sm text-[#0E0E11] dark:text-white placeholder:text-[#52525B] dark:placeholder:text-[#A1A1AA] focus:border-[#0E0E11] dark:focus:border-[#FFF000] focus:outline-none focus:ring-2 focus:ring-[#FFF000]/40"
                   />
                   {errors.name && (
                     <p
+                      id="intake-name-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400"
+                      className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400"
                     >
                       {errors.name}
                     </p>
@@ -309,10 +321,11 @@ export function ContactPage() {
                   <input
                     id="intake-company"
                     type="text"
+                    autoComplete="organization"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={t.contact.companyPlaceholder}
-                    className="mt-2 block min-h-[48px] w-full rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-4 py-3 text-sm text-[#0E0E11] dark:text-white placeholder:text-[#52525B]/60 dark:placeholder:text-[#A1A1AA]/50 focus:border-[#0E0E11] dark:focus:border-[#FFF000] focus:outline-none"
+                    className="mt-2 block min-h-[48px] w-full rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-4 py-3 text-sm text-[#0E0E11] dark:text-white placeholder:text-[#52525B] dark:placeholder:text-[#A1A1AA] focus:border-[#0E0E11] dark:focus:border-[#FFF000] focus:outline-none focus:ring-2 focus:ring-[#FFF000]/40"
                   />
                 </div>
               </div>
@@ -356,9 +369,12 @@ export function ContactPage() {
                   {t.contact.briefLabel} *
                 </label>
                 <textarea
+                  ref={briefInputRef}
                   id="intake-brief"
                   rows={4}
                   required
+                  aria-invalid={Boolean(errors.brief)}
+                  aria-describedby={errors.brief ? 'intake-brief-error' : undefined}
                   value={brief}
                   onChange={(e) => {
                     setBrief(e.target.value);
@@ -367,12 +383,13 @@ export function ContactPage() {
                     }
                   }}
                   placeholder={t.contact.briefPlaceholder}
-                  className="mt-2 block w-full rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-4 py-3 text-sm text-[#0E0E11] dark:text-white placeholder:text-[#52525B]/60 dark:placeholder:text-[#A1A1AA]/50 focus:border-[#0E0E11] dark:focus:border-[#FFF000] focus:outline-none"
+                  className="mt-2 block w-full rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-4 py-3 text-sm text-[#0E0E11] dark:text-white placeholder:text-[#52525B] dark:placeholder:text-[#A1A1AA] focus:border-[#0E0E11] dark:focus:border-[#FFF000] focus:outline-none focus:ring-2 focus:ring-[#FFF000]/40"
                 />
                 {errors.brief && (
                   <p
+                    id="intake-brief-error"
                     role="alert"
-                    className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400"
+                    className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400"
                   >
                     {errors.brief}
                   </p>
@@ -383,7 +400,7 @@ export function ContactPage() {
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#FFF000] px-6 py-3 text-sm font-bold text-[#0B0B0D] hover:bg-[#F2E400] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#FFF000] px-6 py-3 text-sm font-bold text-[#0B0B0D] hover:bg-[#F2E400] active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FFF000] dark:focus-visible:ring-offset-[#141417]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.sendWhatsapp}</span>
@@ -392,7 +409,7 @@ export function ContactPage() {
                 <button
                   type="button"
                   onClick={() => handleDispatch('email')}
-                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-6 py-3 text-sm font-semibold text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/40 dark:hover:border-white/30 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-6 py-3 text-sm font-semibold text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/40 dark:hover:border-white/30 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{t.contact.sendEmail}</span>

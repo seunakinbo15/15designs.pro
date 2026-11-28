@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { Language, translations } from '../data/translations';
 
 export type Theme = 'dark' | 'light';
@@ -79,32 +86,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lang]);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  }, []);
 
-  const setLang = (next: Language) => {
+  const setLang = useCallback((next: Language) => {
     setLangState(next);
-  };
+  }, []);
 
-  const toggleLang = () => {
+  const toggleLang = useCallback(() => {
     setLangState((prev) => (prev === 'en' ? 'fr' : 'en'));
-  };
+  }, []);
 
-  return (
-    <AppContext.Provider
-      value={{
-        theme,
-        toggleTheme,
-        lang,
-        setLang,
-        toggleLang,
-        t: translations[lang],
-      }}
-    >
-      {children}
-    </AppContext.Provider>
+  const value = useMemo<AppContextValue>(
+    () => ({
+      theme,
+      toggleTheme,
+      lang,
+      setLang,
+      toggleLang,
+      t: translations[lang],
+    }),
+    [theme, toggleTheme, lang, setLang, toggleLang]
   );
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
 export function useApp() {

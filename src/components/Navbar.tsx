@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -7,6 +7,7 @@ import { BrandMark } from './BrandMark';
 export function Navbar() {
   const { theme, toggleTheme, lang, setLang, t } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -14,12 +15,16 @@ export function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
+    if (!mobileOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [mobileOpen]);
 
   const navItems = [
     { to: '/', label: t.nav.home, end: true },
@@ -134,12 +139,13 @@ export function Navbar() {
 
           {/* Mobile Drawer Toggle */}
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
-            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] text-[#0E0E11] dark:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
+            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] text-[#0E0E11] dark:text-white active:scale-[0.96] transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

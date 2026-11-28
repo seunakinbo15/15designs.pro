@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -24,6 +24,7 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
   const { lang, t } = useApp();
   const [activeSlide, setActiveSlide] = useState(0);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setActiveSlide(0);
@@ -33,8 +34,12 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
   useEffect(() => {
     if (!item) return;
 
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    // Move keyboard focus into the dialog for screen reader & keyboard accessibility
+    closeButtonRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -56,6 +61,7 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      previouslyFocused?.focus();
     };
   }, [item, onClose]);
 
@@ -129,10 +135,11 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
           </div>
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label={t.work.modal.close}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/40 dark:hover:border-[#FFF000] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/40 dark:hover:border-[#FFF000] active:scale-[0.96] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowRight, Lock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -9,7 +9,12 @@ import {
   PortfolioItem,
 } from '../data/portfolioData';
 import { PortfolioCard } from '../components/PortfolioCard';
-import { CaseStudyModal } from '../components/CaseStudyModal';
+
+const CaseStudyModal = lazy(() =>
+  import('../components/CaseStudyModal').then((m) => ({
+    default: m.CaseStudyModal,
+  }))
+);
 
 type FilterKey = 'All' | PortfolioCategory;
 
@@ -82,7 +87,7 @@ export function WorkPage() {
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => setActiveFilter(categoryKey)}
-                  className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000] ${
+                  className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 active:scale-[0.98] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000] ${
                     isSelected
                       ? 'bg-[#FFF000] text-[#0B0B0D]'
                       : 'border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0E0E11] dark:hover:text-white'
@@ -92,8 +97,8 @@ export function WorkPage() {
                   <span
                     className={`font-display text-xs tabular-nums ${
                       isSelected
-                        ? 'text-[#0B0B0D]/75'
-                        : 'text-[#52525B]/70 dark:text-[#A1A1AA]/70'
+                        ? 'text-[#0B0B0D]'
+                        : 'text-[#52525B] dark:text-[#A1A1AA]'
                     }`}
                   >
                     {count}
@@ -153,8 +158,12 @@ export function WorkPage() {
         </div>
       </section>
 
-      {/* Interactive Case Study Lightbox Modal */}
-      <CaseStudyModal item={selectedProject} onClose={handleCloseModal} />
+      {/* Lazy-loaded Case Study Lightbox Modal */}
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <CaseStudyModal item={selectedProject} onClose={handleCloseModal} />
+        </Suspense>
+      )}
     </div>
   );
 }

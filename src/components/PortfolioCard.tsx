@@ -20,7 +20,7 @@ export function PortfolioCard({ item, onSelect }: PortfolioCardProps) {
     <button
       type="button"
       onClick={() => onSelect(item)}
-      className="group flex flex-col overflow-hidden rounded-[6px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E0E11]/35 dark:hover:border-[#FFF000]/55 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
+      className="group flex flex-col overflow-hidden rounded-[6px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E0E11]/35 dark:hover:border-[#FFF000]/55 active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
     >
       {/* 16:9 Preview Container */}
       <div className="relative aspect-video w-full overflow-hidden bg-[#141417]">

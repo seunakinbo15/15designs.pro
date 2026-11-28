@@ -116,7 +116,10 @@ export function PortfolioImage({
     <img
       src={src}
       alt={alt}
+      width={960}
+      height={540}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
