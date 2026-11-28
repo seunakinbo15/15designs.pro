@@ -105,7 +105,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                15designs.com
+                15designs.pro
               </li>
             </ul>
           </div>

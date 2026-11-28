@@ -1,24 +1,27 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { buildWhatsAppUrl } from '../data/translations';
-import projectsData from '../data/projects.json';
-import { Project } from '../types/project';
-import { ProjectCard } from '../components/ProjectCard';
+import { buildWhatsAppUrl, CONTACT_EMAIL } from '../data/translations';
+import { portfolioData, PortfolioItem } from '../data/portfolioData';
+import { PortfolioCard } from '../components/PortfolioCard';
+import { CaseStudyModal } from '../components/CaseStudyModal';
 import { SafeImage } from '../components/SafeImage';
 
-const allProjects = projectsData.projects as Project[];
 const HERO_STUDIO_IMAGE =
   '/src/assets/images/hero_design_studio_1795704291032.jpg';
 
 export function HomePage() {
   const { t } = useApp();
   const prefersReducedMotion = useReducedMotion();
+  const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(
+    null
+  );
 
-  const featuredProjects = allProjects
-    .filter((p) => p.featured)
-    .slice(0, 3);
+  const featuredProjects = portfolioData
+    .filter((item) => item.featuredOnHome)
+    .slice(0, 4);
 
   const whatsappHref = buildWhatsAppUrl(t.whatsappDefaultMessage);
 
@@ -57,7 +60,6 @@ export function HomePage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
             {/* Left Copy Column */}
             <div className="flex flex-col justify-center lg:col-span-7">
-              {/* Bilingual Strategic Badge */}
               <motion.div {...reveal(0)}>
                 <div className="inline-flex items-center gap-2.5 rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-white/90 dark:bg-[#141417]/90 px-3.5 py-1.5 text-xs font-semibold tracking-[-0.01em] text-[#0E0E11] dark:text-white">
                   <span
@@ -68,7 +70,6 @@ export function HomePage() {
                 </div>
               </motion.div>
 
-              {/* Main Archivo Display Headline */}
               <motion.h1
                 {...reveal(0.08)}
                 className="display-headline mt-6 font-extrabold text-[#0E0E11] dark:text-white text-[clamp(2.35rem,5vw,4.25rem)]"
@@ -76,7 +77,6 @@ export function HomePage() {
                 {t.home.headline}
               </motion.h1>
 
-              {/* Exact Positioning Statement */}
               <motion.p
                 {...reveal(0.16)}
                 className="mt-5 max-w-xl text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA] sm:text-lg md:leading-[1.6]"
@@ -84,7 +84,6 @@ export function HomePage() {
                 {t.home.positioning}
               </motion.p>
 
-              {/* Primary & Secondary CTAs */}
               <motion.div
                 {...reveal(0.24)}
                 className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
@@ -116,7 +115,6 @@ export function HomePage() {
               className="relative flex flex-col lg:col-span-5"
             >
               <div className="group relative flex flex-1 flex-col overflow-hidden rounded-[6px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417]">
-                {/* Crisp Electric Yellow architectural corner mark */}
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute right-0 top-0 z-10 h-3 w-3 bg-[#FFF000]"
@@ -144,7 +142,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Core Pillars Overview (4-Card Responsive Grid) */}
+      {/* 2. End-to-End 4-Stage Services Pipeline Overview */}
       <section className="border-b border-[#E4E4E7] dark:border-[#222227] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -174,12 +172,17 @@ export function HomePage() {
               <Link
                 key={pillar.slug}
                 to="/services"
-                className="group flex flex-col justify-between rounded-[6px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] p-6 transition-all duration-200 hover:border-[#0E0E11]/35 dark:hover:border-[#FFF000]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
+                className="group flex flex-col justify-between rounded-[6px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E0E11]/35 dark:hover:border-[#FFF000]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
               >
                 <div>
-                  <span className="font-display text-sm font-extrabold tabular-nums text-[#0E0E11] dark:text-[#FFF000]">
-                    {pillar.number}
-                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-sm font-extrabold tabular-nums text-[#0E0E11] dark:text-[#FFF000]">
+                      {pillar.number}
+                    </span>
+                    <span className="text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                      {pillar.stage.split('·')[1]?.trim()}
+                    </span>
+                  </div>
                   <h3 className="mt-4 font-display text-lg font-bold leading-snug tracking-[-0.025em] text-[#0E0E11] dark:text-white">
                     {pillar.title}
                   </h3>
@@ -198,10 +201,41 @@ export function HomePage() {
               </Link>
             ))}
           </div>
+
+          {/* Services Section Direct CTA Strip (WhatsApp + Email + Work) */}
+          <div className="mt-8 flex flex-col gap-3 rounded-[6px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#FFF000] px-5 py-2.5 text-xs font-bold text-[#0B0B0D] hover:bg-[#F2E400] transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{t.home.bannerWhatsapp}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] px-4 py-2.5 text-xs font-semibold text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/40 dark:hover:border-white/30 transition-colors whitespace-nowrap"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t.home.emailCta}</span>
+              </a>
+            </div>
+
+            <Link
+              to="/work"
+              className="inline-flex min-h-[44px] items-center justify-center sm:justify-end gap-1.5 text-xs font-bold text-[#0E0E11] dark:text-[#FFF000] hover:opacity-80 transition-opacity whitespace-nowrap"
+            >
+              <span>{t.home.viewAllWork}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* 3. Featured Problem-Solving Work (3 Case Studies) */}
+      {/* 3. Selected Work Preview (Flagship Items from portfolioData.ts) */}
       <section className="border-b border-[#E4E4E7] dark:border-[#222227] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -226,9 +260,17 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 ${
+              featuredProjects.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+            }`}
+          >
             {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <PortfolioCard
+                key={project.id}
+                item={project}
+                onSelect={setSelectedProject}
+              />
             ))}
           </div>
         </div>
@@ -279,6 +321,12 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Interactive Case Study Modal for Homepage Selected Work */}
+      <CaseStudyModal
+        item={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 }

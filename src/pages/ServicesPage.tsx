@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { buildWhatsAppUrl } from '../data/translations';
+import { buildWhatsAppUrl, CONTACT_EMAIL } from '../data/translations';
 
 export function ServicesPage() {
   const { lang, t } = useApp();
@@ -28,10 +28,38 @@ export function ServicesPage() {
           <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
             {t.services.intro}
           </p>
+
+          {/* Top Quick Action Bar */}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a
+              href={buildWhatsAppUrl(t.whatsappDefaultMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#FFF000] px-6 py-3 text-sm font-bold text-[#0B0B0D] hover:bg-[#F2E400] transition-colors whitespace-nowrap"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>{t.home.bannerWhatsapp}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] px-5 py-3 text-sm font-semibold text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/40 dark:hover:border-white/30 transition-colors whitespace-nowrap"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>{t.services.ctaEmail}</span>
+            </a>
+            <Link
+              to="/work"
+              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 px-3 py-3 text-sm font-bold text-[#0E0E11] dark:text-[#FFF000] hover:opacity-80 transition-opacity whitespace-nowrap"
+            >
+              <span>{t.services.ctaWorkLink}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Four Core Pillars */}
+      {/* Four Core Pipeline Stages */}
       <section className="border-b border-[#E4E4E7] dark:border-[#222227]">
         <div className="mx-auto max-w-6xl divide-y divide-[#E4E4E7] dark:divide-[#222227] px-4 sm:px-6 lg:px-8">
           {t.pillars.map((pillar) => (
@@ -41,9 +69,21 @@ export function ServicesPage() {
             >
               {/* Left Narrative Column */}
               <div className="lg:col-span-5">
-                <span className="font-display text-base font-extrabold tabular-nums text-[#0E0E11] dark:text-[#FFF000]">
-                  {pillar.number}
-                </span>
+                <div className="flex items-center gap-2.5 text-xs font-semibold">
+                  <span className="font-display text-sm font-extrabold tabular-nums text-[#0E0E11] dark:text-[#FFF000]">
+                    {pillar.number}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-[#52525B] dark:text-[#A1A1AA]"
+                  >
+                    ·
+                  </span>
+                  <span className="text-[#52525B] dark:text-[#A1A1AA]">
+                    {pillar.stage}
+                  </span>
+                </div>
+
                 <h2 className="display-headline mt-3 text-[clamp(1.5rem,2.75vw,2.25rem)] font-extrabold text-[#0E0E11] dark:text-white">
                   {pillar.title}
                 </h2>
@@ -83,7 +123,7 @@ export function ServicesPage() {
                   </ul>
                 </div>
 
-                <div className="mt-8 border-t border-[#E4E4E7] dark:border-[#222227] pt-5">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E4E7] dark:border-[#222227] pt-5">
                   <a
                     href={buildServiceWhatsApp(pillar.title)}
                     target="_blank"
@@ -93,6 +133,14 @@ export function ServicesPage() {
                     <span>{t.services.discussService}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
+
+                  <Link
+                    to="/work"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0E0E11] dark:hover:text-white transition-colors"
+                  >
+                    <span>{t.services.ctaWorkLink}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </article>
@@ -131,36 +179,49 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* Bottom CTA */}
+      {/* Bottom CTA (WhatsApp + Email + Work Page Link) */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 rounded-[6px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-xl">
-              <h2 className="display-headline text-2xl sm:text-3xl font-extrabold text-[#0E0E11] dark:text-white">
-                {t.services.ctaHeading}
-              </h2>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-                {t.services.ctaCopy}
-              </p>
-            </div>
+          <div className="relative overflow-hidden rounded-[6px] border border-[#222227] bg-[#0E0E11] dark:bg-[#141417] p-6 sm:p-10 lg:p-12">
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[3px] bg-[#FFF000]"
+            />
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl">
+                <h2 className="display-headline text-2xl sm:text-3xl font-extrabold text-white">
+                  {t.services.ctaHeading}
+                </h2>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
+                  {t.services.ctaCopy}
+                </p>
+              </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row shrink-0">
-              <a
-                href={buildWhatsAppUrl(t.whatsappDefaultMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#FFF000] px-6 py-3 text-sm font-bold text-[#0B0B0D] hover:bg-[#F2E400] transition-colors whitespace-nowrap"
-              >
-                <span>{t.home.bannerWhatsapp}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <Link
-                to="/contact"
-                className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] px-6 py-3 text-sm font-semibold text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/40 dark:hover:border-white/30 transition-colors whitespace-nowrap"
-              >
-                <span>{t.home.bannerContact}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap shrink-0">
+                <a
+                  href={buildWhatsAppUrl(t.whatsappDefaultMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] bg-[#FFF000] px-6 py-3 text-sm font-bold text-[#0B0B0D] hover:bg-[#F2E400] transition-colors whitespace-nowrap"
+                >
+                  <span>{t.home.bannerWhatsapp}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:border-white/50 transition-colors whitespace-nowrap"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>{CONTACT_EMAIL}</span>
+                </a>
+                <Link
+                  to="/work"
+                  className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-[4px] border border-white/20 px-5 py-3 text-sm font-semibold text-white hover:border-[#FFF000] hover:text-[#FFF000] transition-colors whitespace-nowrap"
+                >
+                  <span>{t.services.ctaWorkLink}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
