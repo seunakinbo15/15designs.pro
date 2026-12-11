@@ -56,7 +56,6 @@ export interface MotionVideoItem {
   objective: string;
   hook: string;
   format: string;
-  isUploaded?: boolean;
 }
 
 export interface CapabilityPillar {
@@ -156,22 +155,12 @@ export interface ConsultancyCopy {
     kicker: string;
     headline: string;
     subtext: string;
-    uploadButton: string;
-    uploadHint: string;
-    livePreviewTag: string;
-    posterPendingLabel: string;
-    posterPendingSub: string;
+    ctaLabel: string;
+    breakdownTitle: string;
     labels: {
       client: string;
       objective: string;
       hook: string;
-      editDetails: string;
-      doneEditing: string;
-      removeClip: string;
-      titleField: string;
-      clientField: string;
-      objectiveField: string;
-      hookField: string;
     };
     defaultVideos: MotionVideoItem[];
   };
@@ -609,24 +598,12 @@ export const consultancyCopy: Record<Language, ConsultancyCopy> = {
       headline: 'Commercial Attention, Engineered at Speed.',
       subtext:
         'Static identity builds trust; strategic motion captures demand. Explore AI-directed commercial video campaigns engineered to lower acquisition costs and convert high-intent audiences.',
-      uploadButton: '+ Upload / Preview Video Ad',
-      uploadHint:
-        'Supports local .mp4 & .webm files for instant live client presentations',
-      livePreviewTag: 'LIVE LOCAL PREVIEW',
-      posterPendingLabel: 'STERLING ASSURANCE — COMMERCIAL REEL SLOT',
-      posterPendingSub:
-        'Drop /public/videos/sterling-ad-*.mp4 or upload a local .mp4 clip to preview immediately.',
+      ctaLabel: 'Commission a Campaign',
+      breakdownTitle: 'Creative Strategy Breakdown',
       labels: {
         client: 'CLIENT',
         objective: 'CAMPAIGN OBJECTIVE',
         hook: 'STRATEGIC HOOK',
-        editDetails: 'Edit Strategy Notes',
-        doneEditing: 'Save Notes',
-        removeClip: 'Remove Preview',
-        titleField: 'Campaign Title',
-        clientField: 'Client Name',
-        objectiveField: 'Campaign Objective',
-        hookField: 'Strategic Hook / Strategy Note',
       },
       defaultVideos: [
         {
@@ -1185,24 +1162,12 @@ export const consultancyCopy: Record<Language, ConsultancyCopy> = {
       headline: 'L’Attention Commerciale, Conçue à Haute Vélocité.',
       subtext:
         'L’identité statique bâtit la confiance ; le mouvement stratégique capte la demande. Découvrez des campagnes vidéo commerciales assistées par IA conçues pour réduire les coûts d’acquisition et convertir des audiences qualifiées.',
-      uploadButton: '+ Importer / Prévisualiser une Vidéo',
-      uploadHint:
-        'Prend en charge vos fichiers .mp4 et .webm locaux pour les présentations clients en direct',
-      livePreviewTag: 'APERÇU LOCAL EN DIRECT',
-      posterPendingLabel: 'STERLING ASSURANCE — EMPLACEMENT SPOT COMMERCIAL',
-      posterPendingSub:
-        'Déposez /public/videos/sterling-ad-*.mp4 ou importez un fichier .mp4 local pour prévisualiser immédiatement.',
+      ctaLabel: 'Commander une Campagne',
+      breakdownTitle: 'Analyse Stratégique Créative',
       labels: {
         client: 'CLIENT',
         objective: 'OBJECTIF DE CAMPAGNE',
         hook: 'ACCROCHE STRATÉGIQUE',
-        editDetails: 'Modifier les Notes Stratégiques',
-        doneEditing: 'Enregistrer',
-        removeClip: 'Retirer l’Aperçu',
-        titleField: 'Titre de la Campagne',
-        clientField: 'Nom du Client',
-        objectiveField: 'Objectif de Campagne',
-        hookField: 'Accroche / Note Stratégique',
       },
       defaultVideos: [
         {
