@@ -1,10 +1,15 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PageMeta } from '../components/PageMeta';
 
+// Replace /public/images/seun-akinbo.jpg with your own photo anytime to update this portrait.
+const FOUNDER_PORTRAIT_SRC = '/images/seun-akinbo.jpg';
+
 export function PhilosophyPage() {
   const { t } = useLanguage();
+  const [portraitError, setPortraitError] = useState(false);
 
   return (
     <>
@@ -79,11 +84,50 @@ export function PhilosophyPage() {
       {/* Practice Leadership Profile — Seun Akinbo */}
       <section className="border-b border-[#E5E5E5] bg-[#F5F5F3] py-16 sm:py-24">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
-              <p className="editorial-kicker text-[#525252]">
-                {t.philosophy.leadership.kicker}
-              </p>
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <figure className="lg:col-span-4">
+              <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#E5E5E5] bg-[#0A0A0A]">
+                {!portraitError ? (
+                  <img
+                    src={FOUNDER_PORTRAIT_SRC}
+                    alt={`${t.philosophy.leadership.name} — ${t.philosophy.leadership.role}`}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setPortraitError(true)}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col justify-between bg-[#0A0A0A] p-8 text-[#FFFFFF]">
+                    <span className="inline-block h-[2px] w-8 bg-[#FFF000]" />
+                    <div>
+                      <p className="text-4xl font-black tracking-[-0.04em] text-[#FFFFFF]">
+                        SA
+                      </p>
+                      <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#A3A3A3]">
+                        {t.philosophy.leadership.name}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <figcaption className="mt-3 flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#525252]">
+                <span>{t.philosophy.leadership.name}</span>
+                <span>15DESIGNS</span>
+              </figcaption>
+            </figure>
+
+            <div className="border-t border-[#E5E5E5] pt-8 lg:col-span-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[2px] w-6 shrink-0 bg-[#FFF000]"
+                />
+                <p className="editorial-kicker text-[#525252]">
+                  {t.philosophy.leadership.kicker}
+                </p>
+              </div>
+
               <h2 className="mt-4 text-3xl sm:text-4xl font-black tracking-[-0.03em] text-[#0A0A0A]">
                 {t.philosophy.leadership.name}
               </h2>
@@ -91,31 +135,29 @@ export function PhilosophyPage() {
                 {t.philosophy.leadership.role}
               </p>
 
-              <ul className="mt-6 space-y-2.5 border-t border-[#E5E5E5] pt-5">
-                {t.philosophy.leadership.credentials.map((cred) => (
-                  <li
-                    key={cred}
-                    className="flex items-start gap-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[#0A0A0A]"
+              <div className="mt-8 space-y-5 border-t border-[#E5E5E5] pt-7">
+                {t.philosophy.leadership.bio.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="max-w-2xl text-base sm:text-[1.0625rem] leading-[1.75] text-[#262626]"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#FFF000] ring-1 ring-[#0A0A0A]/25"
-                    />
-                    <span>{cred}</span>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              <ul className="mt-8 grid grid-cols-1 gap-4 border-t border-[#E5E5E5] pt-6 sm:grid-cols-3">
+                {t.philosophy.leadership.credentials.map((cred, idx) => (
+                  <li key={cred} className="space-y-1.5">
+                    <span className="block text-[11px] font-black uppercase tracking-[0.14em] text-[#737373] tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <span className="block text-xs font-bold uppercase tracking-[0.06em] leading-snug text-[#0A0A0A]">
+                      {cred}
+                    </span>
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="space-y-5 border-t border-[#E5E5E5] pt-8 lg:col-span-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
-              {t.philosophy.leadership.bio.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="max-w-2xl text-base sm:text-[1.0625rem] leading-[1.75] text-[#262626]"
-                >
-                  {paragraph}
-                </p>
-              ))}
             </div>
           </div>
         </div>
