@@ -36,71 +36,71 @@ function getRouteMeta(pathname: string, lang: 'en' | 'fr'): RouteMeta {
   const map: Record<string, Record<'en' | 'fr', RouteMeta>> = {
     '/': {
       en: {
-        title: '15Designs — Brand Identity, Web & AI Video Agency',
+        title: '15Designs — Creative Strategy & Brand Growth Agency',
         description:
-          'Strategic brand identity, corporate websites, AI commercial videos, campaign flyers, and brand management by 15Designs Limited. Bilingual EN & FR.',
+          'Creative Strategy & Brand Growth Agency delivering brand positioning, corporate identity, conversion websites, AI commercial videos, and strategic social media management.',
         canonicalPath: '/',
       },
       fr: {
-        title: '15Designs — Agence Identité de Marque, Web & Vidéo IA',
+        title: '15Designs — Agence Stratégie Créative & Croissance de Marque',
         description:
-          'Identité de marque stratégique, sites web corporate, vidéos commerciales IA, flyers et gestion de marque par 15Designs Limited. Bilingue FR & EN.',
+          'Agence de Stratégie Créative & Croissance de Marque : positionnement, identité corporate, sites web orientés conversion, vidéos commerciales IA et gestion sociale.',
         canonicalPath: '/',
       },
     },
     '/services': {
       en: {
-        title: 'Services — Brand, Web, AI Video & Management | 15Designs',
+        title: 'Services — Creative Strategy, Brand, Web & AI Video | 15Designs',
         description:
-          'Explore our 4-stage pipeline: Brand Identity & Corporate Foundation, Website Development, AI Commercial Videos & Flyers, and Social Media Management.',
+          'Strategy-first 4-stage pipeline: Creative Strategy & Brand Identity, Conversion Website Development, Performance AI Commercial Videos & Flyers, and Social Media Management.',
         canonicalPath: '/services',
       },
       fr: {
-        title: 'Services — Marque, Web, Vidéo IA & Gestion | 15Designs',
+        title: 'Services — Stratégie Créative, Marque, Web & Vidéo IA | 15Designs',
         description:
-          'Découvrez nos 4 piliers : Identité de Marque & Fondation Corporate, Développement Web, Vidéos Commerciales IA & Flyers, et Gestion de Marque.',
+          'Pipeline stratégique en 4 étapes : Stratégie & Identité de Marque, Développement Web orienté conversion, Vidéos Commerciales IA & Flyers, et Gestion Sociale.',
         canonicalPath: '/services',
       },
     },
     '/work': {
       en: {
-        title: 'Work — Brand Identity, Websites & AI Videos | 15Designs',
+        title: 'Work — Brand Identity, Websites & AI Video Showcase | 15Designs',
         description:
-          'Inspect categorised case studies across corporate brand identities, live websites, custom logos, campaign flyers, and AI commercial video ads.',
+          'Explore categorised strategy-led case studies across Brand Identity, Websites, Logos, Flyers & Social collections, and AI Commercial Videos.',
         canonicalPath: '/work',
       },
       fr: {
         title: 'Projets — Identité, Sites Web & Vidéos IA | 15Designs',
         description:
-          'Explorez nos réalisations classées : identités corporate, sites web en ligne, logos géométriques, flyers promotionnels et vidéos commerciales IA.',
+          'Explorez nos études de cas classées par catégorie : Identité de Marque, Sites Web, Logos, Flyers & Social et Vidéos Commerciales IA.',
         canonicalPath: '/work',
       },
     },
     '/about': {
       en: {
-        title: 'About 15Designs Limited — Strategic Creative Partner',
+        title: 'About 15Designs Limited — Creative Strategy & Brand Growth',
         description:
-          'Learn how 15Designs Limited pairs custom geometric design craftsmanship, web development, and AI video production for English and French markets.',
+          'Discover how 15Designs Limited unites brand positioning, custom geometric design, conversion web engineering, and AI video campaigns in English and French.',
         canonicalPath: '/about',
       },
       fr: {
-        title: 'À propos de 15Designs Limited — Partenaire Créatif',
+        title: 'À propos de 15Designs Limited — Stratégie Créative & Marque',
         description:
-          'Découvrez comment 15Designs Limited unit design géométrique sur mesure, développement web et production vidéo IA pour les marchés francophones et anglophones.',
+          'Découvrez comment 15Designs Limited réunit positionnement de marque, design géométrique sur mesure, développement web et production vidéo IA en français et anglais.',
         canonicalPath: '/about',
       },
     },
     '/contact': {
       en: {
-        title: 'Contact 15Designs — WhatsApp & Project Brief',
+        title: 'Contact 15Designs — Book a Brand & Creative Strategy Session',
         description:
-          'Start a direct conversation with 15Designs on WhatsApp (+234 812 944 9689), email info@15designs.pro, or submit a structured project brief.',
+          'Book a Brand & Creative Strategy Session via WhatsApp (+234 812 944 9689), email info@15designs.pro, follow us on Facebook, or submit a structured project brief.',
         canonicalPath: '/contact',
       },
       fr: {
-        title: 'Contact 15Designs — WhatsApp & Brief Projet',
+        title: 'Contact 15Designs — Session de Stratégie de Marque & Création',
         description:
-          'Contactez 15Designs directement sur WhatsApp (+234 812 944 9689), par e-mail à info@15designs.pro ou via notre formulaire de brief structuré.',
+          'Réservez une Session de Stratégie de Marque & Création via WhatsApp (+234 812 944 9689), par e-mail à info@15designs.pro ou via notre formulaire de brief.',
         canonicalPath: '/contact',
       },
     },

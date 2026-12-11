@@ -6,7 +6,7 @@ export type PortfolioCategory =
   | 'AI Videos';
 
 export interface PortfolioItem {
-  /** Unique URL-safe identifier (used for modal state & deep links) */
+  /** Unique URL-safe identifier (used for modal state & deep links like /work/<id>) */
   id: string;
   /** Project display title */
   title: string;
@@ -14,17 +14,25 @@ export interface PortfolioItem {
   client: string;
   /** Category used by the Work page filter tabs */
   category: PortfolioCategory;
-  /** Set to true to feature in the Selected Work section on the Homepage (max 4 shown) */
+  /** Set to true to feature in the Selected Work preview on the Homepage (up to 3–4 shown) */
   featuredOnHome: boolean;
-  /** 2–3 concise sentences describing the business problem & creative execution */
+  /** Optional 1–2 sentences outlining the business or positioning problem */
+  challenge?: string;
+  /** Optional French translation of `challenge` */
+  challenge_fr?: string;
+  /** Optional 1–2 sentences explaining the creative strategy behind the solution */
+  strategy?: string;
+  /** Optional French translation of `strategy` */
+  strategy_fr?: string;
+  /** 2–3 concise sentences describing the execution and deliverables */
   summary: string;
-  /** Optional French summary (falls back to `summary` if omitted) */
+  /** Optional French translation of `summary` (falls back to `summary` if omitted) */
   summary_fr?: string;
-  /** List of concrete deliverables shown in the Case Study modal */
+  /** List of concrete deliverables rendered as pills in the Case Study modal */
   deliverables: string[];
   /** Optional French deliverables list (falls back to `deliverables` if omitted) */
   deliverables_fr?: string[];
-  /** Optional hex color codes rendered as interactive swatches in the modal */
+  /** Optional hex color codes rendered as clickable swatches in the modal */
   brandColors?: string[];
   /**
    * Local cover image path stored in `/public/portfolio/`
@@ -33,11 +41,11 @@ export interface PortfolioItem {
   thumbnail: string;
   /**
    * Optional array of local image paths in `/public/portfolio/` for multi-slide case studies
-   * (e.g., brand guideline spreads, flyer sets, or desktop/mobile website screens)
+   * (e.g., brand guidelines, curated flyer collections, or website desktop/mobile screens)
    */
   gallery?: string[];
   /**
-   * Optional live website URL (renders a prominent "Visit Live Site" button in the modal)
+   * Optional live website URL (renders a prominent "Visit Live Site ↗" button in the modal)
    */
   liveUrl?: string;
   /**
@@ -60,12 +68,13 @@ export const PORTFOLIO_CATEGORIES: readonly ('All' | PortfolioCategory)[] = [
  * ============================================================================
  * 15DESIGNS PORTFOLIO DATABASE
  * ============================================================================
- * How to update or add projects:
- * 1. Drop your JPG/PNG/WebP images into `public/portfolio/`
+ * How to update or add new projects without touching any component layout:
+ * 1. Drop compressed JPG/WebP/AVIF images into `public/portfolio/`
  * 2. Reference them below as `/portfolio/your-filename.jpg`
- * 3. For Website projects, add `liveUrl: 'https://...'`
- * 4. For AI Video projects, paste the YouTube video ID into `youtubeId: '...'`
- * 5. Set `featuredOnHome: true` on up to 3–4 flagship projects for the Homepage
+ * 3. Fill in `challenge`, `strategy`, and `summary` for full strategy-led modals
+ * 4. For Website projects, add `liveUrl: 'https://...'`
+ * 5. For AI Video projects, paste the YouTube video ID into `youtubeId: '...'`
+ * 6. Set `featuredOnHome: true` on up to 3–4 flagship projects for the Homepage
  * ============================================================================
  */
 export const portfolioData: PortfolioItem[] = [
@@ -78,25 +87,33 @@ export const portfolioData: PortfolioItem[] = [
     client: 'KennyKay Logistics',
     category: 'Brand Identity',
     featuredOnHome: true,
+    challenge:
+      'KennyKay Logistics relied on literal container-ship clip-art that limited client perception across air freight, customs brokerage, and inland haulage.',
+    challenge_fr:
+      "KennyKay Logistics s'appuyait sur des illustrations littérales de porte-conteneurs qui restreignaient la perception de son offre en fret aérien, courtage douanier et transport terrestre.",
+    strategy:
+      "Replaced literal vehicle imagery with an abstract, forward-leaning 'Aerodynamic Velocity K' monogram representing four unified freight pillars, backed by a high-contrast maritime navy, cobalt, and signal crimson colour system.",
+    strategy_fr:
+      "Remplacement des visuels littéraux par un monogramme abstrait et élancé « Aerodynamic Velocity K » symbolisant quatre piliers fret unifiés, soutenu par une palette à fort contraste bleu marine, cobalt et rouge signal.",
     summary:
-      "Replaced legacy freight clip-art with a geometric 'Aerodynamic Velocity K' monogram engineered around four multimodal freight pillars. Built an executive visual system pairing Deep Obsidian Navy (#060425) and Pure White (#FFFFFF) with Signal Crimson (#E62E2D) and Intermodal Cobalt Blue (#0029CC), standardised on Open Sans across fleet wraps, customs waybills, and digital portals.",
+      'Delivered a complete corporate rebrand and 30-page identity manual standardised on Open Sans for crystal-clear legibility across fleet wraps, customs waybills, and digital tracking portals.',
     summary_fr:
-      "Remplacement des anciens visuels fret par un monogramme géométrique « Aerodynamic Velocity K » articulé autour de quatre piliers multimodaux. Système visuel institutionnel associant Bleu Nuit Obsidienne (#060425) et Blanc Pur (#FFFFFF) au Rouge Signal (#E62E2D) et Bleu Cobalt (#0029CC), standardisé sur Open Sans pour la flotte, les bordereaux douaniers et les portails digitaux.",
+      "Livraison d'une refonte corporate complète et d'une charte graphique de 30 pages standardisée sur Open Sans pour une lisibilité irréprochable sur la flotte, les bordereaux douaniers et les portails digitaux.",
     deliverables: [
+      'Brand Positioning & Visual Architecture',
       'Custom Monogram & Lockup System',
       '4-Colour & Open Sans Typography System',
       '30-Page Brand Identity Guidelines',
-      'Fleet & Signage Applications',
     ],
     deliverables_fr: [
-      'Monogramme sur Mesure & Déclinaisons Logo',
+      'Positionnement de Marque & Architecture Visuelle',
+      'Monogramme sur Mesure & Système de Déclinaisons',
       'Système 4 Couleurs & Typographie Open Sans',
       'Charte Graphique Complète (30 Pages)',
-      'Habillage de Flotte & Signalétique',
     ],
     brandColors: ['#060425', '#0029CC', '#E62E2D', '#FFFFFF'],
     liveUrl: 'https://kennykaylogistics.net',
-    // Upload your 5 KennyKay images into `public/portfolio/` with these filenames:
+    // Swap with your final KennyKay images in `public/portfolio/`:
     thumbnail: '/portfolio/kennykay-01-hero.jpg',
     gallery: [
       '/portfolio/kennykay-01-hero.jpg',
@@ -116,21 +133,29 @@ export const portfolioData: PortfolioItem[] = [
     client: 'KennyKay Logistics',
     category: 'Websites',
     featuredOnHome: true,
+    challenge:
+      'Prospective B2B shippers needed instant clarity on multimodal freight capabilities and a low-friction path to request shipment quotes from mobile devices.',
+    challenge_fr:
+      'Les chargeurs B2B avaient besoin de comprendre immédiatement les capacités multimodales et de demander un devis fret sans friction depuis mobile.',
+    strategy:
+      'Mapped a conversion-focused buyer journey pairing executive visual credibility with scannable service pillars, custom domain setup, and direct WhatsApp quotation routing.',
+    strategy_fr:
+      "Conception d'un parcours orienté conversion alliant crédibilité institutionnelle, présentation claire des services fret, nom de domaine personnalisé et devis direct sur WhatsApp.",
     summary:
-      'Designed, built, and deployed a high-converting corporate web platform engineered for cross-border freight inquiries, customs clearance credibility, and instant WhatsApp quotation routing. Configured custom domain DNS, mobile-first performance, and clear service architecture.',
+      'Designed, developed, and deployed a mobile-responsive corporate web platform on kennykaylogistics.net with fast load speeds, SSL security, and clear service pathways.',
     summary_fr:
-      "Conception, développement et déploiement d'un site corporate à forte conversion pour les demandes de fret international, la crédibilité douanière et les devis instantanés via WhatsApp, avec nom de domaine personnalisé et performances mobiles optimisées.",
+      'Conception, développement et déploiement du site corporate responsive kennykaylogistics.net avec chargement rapide, sécurité SSL et parcours client structuré.',
     deliverables: [
+      'User-Journey Mapping & Copy Structure',
       'Mobile-Responsive Corporate Website',
-      'Custom Domain & SSL Deployment',
-      'Freight Service & Inquiry Architecture',
-      'WhatsApp Direct Lead Conversion',
+      'Custom Domain, DNS & SSL Deployment',
+      'WhatsApp & Quote Lead Conversion Flow',
     ],
     deliverables_fr: [
+      'Parcours Utilisateur & Structure Éditoriale',
       'Site Corporate Mobile-First',
-      'Configuration Domaine & Déploiement SSL',
-      'Architecture des Services Fret & Devis',
-      'Conversion Directe via WhatsApp',
+      'Configuration Domaine, DNS & Déploiement SSL',
+      'Tunnel de Conversion Devis & WhatsApp',
     ],
     brandColors: ['#060425', '#0029CC', '#E62E2D', '#FFFFFF'],
     liveUrl: 'https://kennykaylogistics.net',
@@ -140,95 +165,123 @@ export const portfolioData: PortfolioItem[] = [
   },
 
   // --------------------------------------------------------------------------
-  // 3. STARTER TEMPLATE: AI VIDEOS (Paste your YouTube Video ID in `youtubeId`)
+  // 3. STARTER TEMPLATE: AI VIDEOS
+  // Paste your YouTube video ID into `youtubeId` (e.g. 'abc123XYZ00')
   // --------------------------------------------------------------------------
   {
     id: 'ai-commercial-video-showcase',
-    title: '30-Second Commercial Brand Spot',
-    client: 'Commercial AI Film Production',
+    title: 'Performance AI Commercial Video Spot',
+    client: 'AI Commercial Campaign',
     category: 'AI Videos',
     featuredOnHome: true,
+    challenge:
+      'Static product ads were hitting audience fatigue while traditional commercial film shoots demanded multi-week lead times and high location budgets.',
+    challenge_fr:
+      'Les publicités statiques perdaient en performance tandis que les tournages classiques exigeaient des délais longs et des budgets lourds.',
+    strategy:
+      'Engineered hook-driven 30-second AI commercial angles built around realistic environments, authentic representation, and crisp 3-second opening hooks for paid social testing.',
+    strategy_fr:
+      "Conception de spots commerciaux IA de 30 secondes centrés sur des accroches percutantes dès les 3 premières secondes, des décors réalistes et des angles de test créatif.",
     summary:
-      'Directed and produced a scroll-stopping 30-second AI commercial video ad engineered for paid social and flagship product launches. Crafted with realistic environments, authentic representation, and bilingual voiceover pacing—delivered in days without studio shoot overhead.',
+      'Produced a cinema-grade AI commercial video campaign delivered in widescreen (16:9) and vertical (9:16) cuts with commercial scripting, sound design, and bilingual voiceover.',
     summary_fr:
-      "Réalisation et production d'un spot commercial IA de 30 secondes conçu pour les campagnes sociales payantes et lancements produits, avec décors réalistes, représentation authentique et rythme voix off bilingue.",
+      'Production complète de spots publicitaires IA livrés en formats 16:9 et 9:16 avec scénario commercial, design sonore et voix off bilingue.',
     deliverables: [
-      '30-Second Master Commercial Spot',
-      '16:9 Widescreen & 9:16 Reels Cuts',
-      'Commercial Script & Storyboard',
+      'Hook-Driven Commercial Script & Angles',
+      '30-Second Master AI Commercial Film',
+      '16:9 Widescreen & 9:16 Vertical Cuts',
       'Sound Design & Voiceover Mastering',
     ],
     deliverables_fr: [
-      'Spot Commercial Principal 30 Secondes',
-      'Formats 16:9 Paysage & 9:16 Vertical',
-      'Scénario Commercial & Storyboard',
+      'Scénario Commercial & Angles Créatifs',
+      'Spot Commercial IA Principal (30s)',
+      'Déclinaisons 16:9 Paysage & 9:16 Vertical',
       'Design Sonore & Mixage Voix Off',
     ],
     // Replace with your local video cover image in `public/portfolio/`:
     thumbnail: '/portfolio/ai-video-01-thumb.jpg',
     gallery: ['/portfolio/ai-video-01-thumb.jpg'],
-    // PASTE YOUR YOUTUBE VIDEO ID BELOW (e.g., 'abc123XYZ00' from https://youtu.be/abc123XYZ00):
+    // PASTE YOUR YOUTUBE VIDEO ID BELOW (from https://youtu.be/<VIDEO_ID>):
     youtubeId: '',
   },
 
   // --------------------------------------------------------------------------
-  // 4. STARTER TEMPLATE: LOGOS (Replace text, colors & image paths anytime)
+  // 4. STARTER TEMPLATE: LOGOS
+  // Replace title, client, challenge, strategy, colors & image paths anytime
   // --------------------------------------------------------------------------
   {
     id: 'geometric-logo-monogram-suite',
-    title: 'Geometric Logo & Monogram Suite',
-    client: 'Executive Brand Marks',
+    title: 'Custom Geometric Logo & Monogram Collection',
+    client: 'Selected Brand Marks',
     category: 'Logos',
     featuredOnHome: false,
+    challenge:
+      'Ambitious founders frequently outgrow generic template marks that fail to differentiate in competitive sectors or break down at small digital sizes.',
+    challenge_fr:
+      'Les entreprises en croissance dépassent vite les logos génériques qui manquent de distinction ou perdent en lisibilité sur mobile.',
+    strategy:
+      'Construct every mark from first geometric principles—anchoring each silhouette to a distinct strategic brand attribute and disciplined optical balance.',
+    strategy_fr:
+      'Construction de chaque marque sur grille géométrique sur mesure, reliant la silhouette visuelle à un axe de positionnement clair.',
     summary:
-      'Custom-constructed geometric brand marks engineered on mathematical grids for razor-sharp legibility across signage, corporate stationery, packaging, and digital favicons. Zero generic templates or stock icons.',
+      'A curated suite of custom monograms, wordmarks, and monochrome lockups delivered as print-ready and web-ready vector master packages.',
     summary_fr:
-      "Création de marques et monogrammes géométriques construits sur grilles mathématiques pour une lisibilité irréprochable sur la signalétique, la papeterie, le packaging et les supports digitaux.",
+      'Sélection de monogrammes, logotypes et déclinaisons monochromes livrés en packs vectoriels maîtres pour le print et le digital.',
     deliverables: [
-      'Primary Geometric Mark & Wordmark',
-      'Monochrome & Reversed Lockups',
-      'Grid Construction & Clear-Space Rules',
-      'Vector Print & Web Master Files (SVG, EPS, PNG)',
+      'Brand Positioning & Mark Exploration',
+      'Custom Geometric Logo & Monogram',
+      'Clear-Space & Monochrome Lockups',
+      'Master Vector Files (SVG, EPS, PNG)',
     ],
     deliverables_fr: [
-      'Marque Géométrique & Logotype Principal',
-      'Versions Monochrome & Négatif',
-      'Grille de Construction & Zones de Protection',
-      'Fichiers Maîtres Vectoriels Print & Web',
+      'Exploration Stratégique & Positionnement',
+      'Logo Géométrique & Monogramme sur Mesure',
+      'Déclinaisons Monochrome & Zones de Protection',
+      'Fichiers Vectoriels Maîtres (SVG, EPS, PNG)',
     ],
     brandColors: ['#0B0B0D', '#FFF000', '#F8F8F6'],
-    // Drop your logo showcase image into `public/portfolio/` and update the path below:
+    // Drop your logo showcase image into `public/portfolio/` and update below:
     thumbnail: '/portfolio/logo-showcase-01.jpg',
     gallery: ['/portfolio/logo-showcase-01.jpg'],
   },
 
   // --------------------------------------------------------------------------
-  // 5. STARTER TEMPLATE: FLYERS & SOCIAL (Replace text & gallery paths anytime)
+  // 5. STARTER TEMPLATE: FLYERS & SOCIAL
+  // Structured for curated multi-brand flyer collections & social strategies
+  // Add as many flyer/social slides as you like inside `gallery: [...]`
   // --------------------------------------------------------------------------
   {
     id: 'promotional-flyers-social-campaign',
-    title: 'Promotional Flyers & Social Campaign Suite',
-    client: 'Campaign & Growth Retainer',
+    title: 'Curated Campaign Flyers & Social Strategy Collection',
+    client: 'Multi-Brand Campaign Archive',
     category: 'Flyers & Social',
     featuredOnHome: false,
+    challenge:
+      'Disjointed promotional graphics and inconsistent posting calendars dilute brand recall and cause audiences to scroll past key offers.',
+    challenge_fr:
+      'Des visuels promotionnels disparates et des calendriers irréguliers affaiblissent la mémorisation de marque et freinent la conversion.',
+    strategy:
+      'Structured monthly content pillars and high-contrast visual hierarchies so every print flyer, carousel, and promotional graphic communicates one clear offer and direct CTA in under three seconds.',
+    strategy_fr:
+      "Structuration de piliers éditoriaux mensuels et de hiérarchies visuelles à fort contraste afin que chaque flyer et carrousel transmette une offre claire et un appel à l'action en moins de trois secondes.",
     summary:
-      'High-contrast promotional print flyers, product launch carousels, and cohesive social media campaign graphics built to clarify commercial offers and turn feed impressions into direct WhatsApp inquiries.',
+      'A multi-brand collection of high-impact print/digital flyers, product showcase carousels, and cohesive social media feed systems built for consistent commercial growth.',
     summary_fr:
-      "Flyers promotionnels print et digitaux à fort contraste, carrousels de lancement produit et visuels de campagnes sociales conçus pour clarifier l'offre commerciale et convertir l'audience.",
+      'Collection multi-marques de flyers print et digitaux à fort impact, carrousels produits et grilles sociales cohérentes orientées croissance.',
     deliverables: [
-      'Print-Ready Promotional Flyers (A5 / A4)',
-      'Instagram, LinkedIn & WhatsApp Status Graphics',
-      'Product Offer & Pricing Layouts',
-      'Monthly Visual Feed Direction',
+      'Monthly Content Pillars & Campaign Roadmap',
+      'High-Impact Print & Digital Flyers',
+      'Conversion Carousels & Social Graphics',
+      'Visual Feed Consistency & Page Stewardship',
     ],
     deliverables_fr: [
-      'Flyers Promotionnels Prêts pour Impression',
-      'Visuels Instagram, LinkedIn & Statuts WhatsApp',
-      'Mises en Page Offres & Tarifs Produits',
-      'Direction Visuelle Mensuelle de Flux',
+      'Piliers Éditoriaux & Feuille de Route Campagne',
+      'Flyers Promotionnels Print & Digitaux',
+      'Carrousels de Conversion & Visuels Sociaux',
+      'Cohérence Visuelle & Gestion Mensuelle',
     ],
     brandColors: ['#0E0E11', '#FFF000', '#222227', '#FFFFFF'],
-    // Drop your flyer / social campaign images into `public/portfolio/` and update below:
+    // Drop your curated flyer / social campaign images into `public/portfolio/` and list them below:
     thumbnail: '/portfolio/flyers-social-01.jpg',
     gallery: [
       '/portfolio/flyers-social-01.jpg',

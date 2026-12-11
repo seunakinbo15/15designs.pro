@@ -35,7 +35,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6]/92 dark:bg-[#0B0B0D]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-[#E4E4E7] dark:border-white/[0.08] bg-[#F8F8F6]/90 dark:bg-[#09090B]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Brand Lockup */}
         <Link
@@ -85,7 +85,7 @@ export function Navbar() {
           <div
             role="group"
             aria-label={t.nav.langSwitch}
-            className="inline-flex items-center rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] p-0.5 text-xs font-semibold"
+            className="inline-flex items-center rounded-[4px] border border-[#E4E4E7] dark:border-white/[0.08] bg-white dark:bg-[#121215] p-0.5 text-xs font-semibold"
           >
             <button
               type="button"
@@ -93,8 +93,8 @@ export function Navbar() {
               aria-pressed={lang === 'en'}
               className={`min-h-[32px] min-w-[32px] sm:min-w-[34px] px-2 rounded-[2px] transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                 lang === 'en'
-                  ? 'bg-[#FFF000] text-[#0B0B0D]'
-                  : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0E0E11] dark:hover:text-white'
+                  ? 'bg-[#FFF000] text-[#09090B]'
+                  : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0E0E11] dark:hover:text-[#FAFAFA]'
               }`}
             >
               EN
@@ -105,8 +105,8 @@ export function Navbar() {
               aria-pressed={lang === 'fr'}
               className={`min-h-[32px] min-w-[32px] sm:min-w-[34px] px-2 rounded-[2px] transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                 lang === 'fr'
-                  ? 'bg-[#FFF000] text-[#0B0B0D]'
-                  : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0E0E11] dark:hover:text-white'
+                  ? 'bg-[#FFF000] text-[#09090B]'
+                  : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#0E0E11] dark:hover:text-[#FAFAFA]'
               }`}
             >
               FR
@@ -120,7 +120,7 @@ export function Navbar() {
             aria-label={
               theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] text-[#0E0E11] dark:text-white hover:border-[#0E0E11]/30 dark:hover:border-white/30 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-white/[0.08] bg-white dark:bg-[#121215] text-[#0E0E11] dark:text-[#FAFAFA] hover:border-[#0E0E11]/30 dark:hover:border-[#FFF000]/45 active:scale-[0.95] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -132,7 +132,7 @@ export function Navbar() {
           {/* Desktop Primary CTA */}
           <Link
             to="/contact"
-            className="hidden lg:inline-flex min-h-[40px] items-center justify-center rounded-[4px] bg-[#FFF000] px-4 py-2 text-xs font-bold tracking-[-0.01em] text-[#0B0B0D] hover:bg-[#F2E400] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FFF000] dark:focus-visible:ring-offset-[#0B0B0D]"
+            className="hidden lg:inline-flex min-h-[40px] items-center justify-center rounded-[4px] bg-[#FFF000] px-4 py-2 text-xs font-bold tracking-[-0.01em] text-[#09090B] hover:bg-[#F2E400] hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FFF000] dark:focus-visible:ring-offset-[#09090B]"
           >
             {t.nav.cta}
           </Link>
@@ -145,7 +145,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
-            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-[#222227] bg-white dark:bg-[#141417] text-[#0E0E11] dark:text-white active:scale-[0.96] transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
+            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-[4px] border border-[#E4E4E7] dark:border-white/[0.08] bg-white dark:bg-[#121215] text-[#0E0E11] dark:text-[#FAFAFA] active:scale-[0.96] transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFF000]"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -160,9 +160,9 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden border-t border-[#E4E4E7] dark:border-[#222227] bg-[#F8F8F6] dark:bg-[#0B0B0D] px-4 pb-6 pt-3"
+          className="lg:hidden border-t border-[#E4E4E7] dark:border-white/[0.08] bg-[#F8F8F6] dark:bg-[#09090B] px-4 pb-6 pt-3"
         >
-          <nav aria-label="Mobile" className="flex flex-col divide-y divide-[#E4E4E7] dark:divide-[#222227]">
+          <nav aria-label="Mobile" className="flex flex-col divide-y divide-[#E4E4E7] dark:divide-white/[0.08]">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
